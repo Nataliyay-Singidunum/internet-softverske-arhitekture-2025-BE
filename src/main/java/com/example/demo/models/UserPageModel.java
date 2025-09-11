@@ -9,7 +9,6 @@ import java.util.List;
 @Builder
 
 public class UserPageModel {
-
     private int totalPages;
     private long totalElements;
     private List<UserModel> users;

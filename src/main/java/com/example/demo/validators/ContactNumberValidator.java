@@ -7,7 +7,7 @@ public class ContactNumberValidator implements ConstraintValidator<ContactNumber
 
     @Override
     public boolean isValid(String s, ConstraintValidatorContext constraintValidatorContext) {  // implementacija nase validacije, atributi su [vrednst polja koje validira], [kontekst validacije koji se koristi zaprilagodjene poruke validacije ili napredne implementavije logike]
-        return s != null && s.matches("[0-9]+") && (s.length() > 8) && (s.length() < 14);
+        return s != null && s.matches("[0-9]+") && (s.length() > 7) && (s.length() < 15);
     }
 
 }

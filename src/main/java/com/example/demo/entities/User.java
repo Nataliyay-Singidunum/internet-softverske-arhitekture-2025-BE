@@ -3,6 +3,8 @@ package com.example.demo.entities;
 import jakarta.persistence.*;
 import lombok.Data;
 
+import java.util.List;
+
 @Entity
 @Table(name = "users")
 @Data
@@ -17,4 +19,6 @@ public class User {
     private String lastName;
     @Column(name = "email")
     private String email;
+    @OneToMany(mappedBy = "userId")
+    private List<Product> products;
 }

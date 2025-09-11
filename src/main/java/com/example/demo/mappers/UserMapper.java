@@ -28,7 +28,8 @@ public class UserMapper {
                 .id(entity.getId())
                 .email(entity.getEmail())
                 .firstName(entity.getFirstName())
-                .lastName(entity.getLastName()).build();
+                .lastName(entity.getLastName())
+                .build();
     }
 
     public static List<UserModel> toModelList(List<User> entities) {
@@ -39,6 +40,7 @@ public class UserMapper {
         return list;
     }
 
+    // lista sa paginacijom
     public static UserPageModel toModelPagedList(Page<User> pageEntity){
         return UserPageModel.builder()
                 .users(toModelList(pageEntity.getContent()))

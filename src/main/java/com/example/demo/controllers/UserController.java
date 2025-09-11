@@ -12,20 +12,22 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
-// abrakadabra
+
 import java.util.List;
 
+@CrossOrigin(origins = "*")
 @RestController
 @RequestMapping("user") // napravili smo rutu
 @RequiredArgsConstructor
+
 
 public class UserController {
 
     private final IUserRepository userRepository;
 
-    @CrossOrigin("*")
-    @GetMapping("get-first-name") // napracili jednu pod-rutu
-    public String getFirstName() { return "Bojan"; } // ovo smo stavili na rutu koja je gore podesena
+    //@CrossOrigin("*")
+    //@GetMapping("get-first-name") // napracili jednu pod-rutu
+    //public String getFirstName() { return "Bojan"; } // ovo smo stavili na rutu koja je gore podesena
 
     @GetMapping("get-first-name-list") // napracili 2. pod-rutu
     public List<User> getFirstNameList() {
@@ -39,17 +41,10 @@ public class UserController {
         return UserMapper.toModelList(userRepository.findAll());
     }
 
+//    //  aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
     @GetMapping("get-user-page-list")
     public UserPageModel getUserPageList(Integer pageNumber, Integer pageSize) {
         return UserMapper.toModelPagedList(userRepository.findAll(PageRequest.of(pageNumber, pageSize)));
-    }
-
-    @PostMapping("create-user")
-    public boolean createUser(String firstName, String lastName) {
-        //UserModel user = new UserModel();
-        //user.setFirstName(firstName);
-        //user.setLastName(lastName);       moze i ovako ali je sl nacin bolji
-        return  true;
     }
 
     @PostMapping("create-user-body")
